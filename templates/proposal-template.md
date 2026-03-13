@@ -1,261 +1,212 @@
-# Client Proposal
-
-> Professional client proposal template with all 11 sections.
-> Customize all [PLACEHOLDER] fields for each prospect.
+# قالب العرض التجاري — أنظمة الطاقة الشمسية
+# Solar System Proposal Template — EPC & PPA | Erbil, Kurdistan Region of Iraq
 
 ---
 
-## 1. Cover Page
+# عرض تجاري لنظام طاقة شمسية
+# **[اسم العميل / الشركة]**
+
+**التاريخ:** [اليوم/الشهر/السنة]
+**رقم العرض:** [SOL-YYYY-XXX]
+**صالح لمدة:** 30 يوماً من تاريخ الإصدار
+**نوع العقد:** ☐ EPC (توريد وتركيب) &nbsp;&nbsp; ☐ PPA (دفع لكل kWh)
 
 ---
 
-# [PROPOSAL_TITLE]
+## 1. ملخص تنفيذي
 
-**Prepared for:** [CLIENT_COMPANY_NAME]
-**Prepared by:** [YOUR_NAME], [YOUR_TITLE]
-**Company:** [YOUR_COMPANY_NAME]
-**Date:** [DATE]
-**Valid Until:** [EXPIRATION_DATE]
-**Confidential**
+**[اسم الشركة]** تواجه تكاليف طاقة مرتفعة تقدر بـ **$[X,000]/شهر** تشمل فاتورة الكهرباء الحكومية وتكاليف تشغيل المولدات. نقترح تركيب نظام طاقة شمسية بقدرة **[X] kWp** يغطي ما يصل إلى **[X]%** من استهلاككم الكهربائي، مما سيخفض تكاليف الطاقة إلى **$[X,000]/شهر** — توفير فوري بمقدار **$[X,000]/شهر** مع فترة استرداد **[X-X] سنوات**.
 
 ---
 
-## 2. Executive Summary
+## 2. تفاصيل العميل
 
-Dear [CLIENT_CONTACT_NAME],
-
-Thank you for the opportunity to present this proposal. After our conversations
-on [MEETING_DATES] and our research into [CLIENT_COMPANY_NAME]'s situation,
-we're confident we can help you [PRIMARY_OUTCOME].
-
-**The Challenge:**
-[2-3 sentences summarizing the client's current pain points and the cost of
-inaction. Be specific and reference their words from discovery conversations.]
-
-**The Opportunity:**
-[2-3 sentences describing the potential impact of solving this challenge.
-Use quantified outcomes where possible — e.g., "Based on companies of
-similar size, we project [X]% improvement in [METRIC] within [TIMEFRAME]."]
-
-**Our Approach:**
-[2-3 sentences on why your solution is uniquely positioned to deliver
-this outcome. Reference specific differentiators relevant to their needs.]
+| البند | التفاصيل |
+|-------|---------|
+| اسم الشركة / المنشأة | [الاسم] |
+| نوع النشاط | [فندق / مستشفى / مصنع / مكاتب...] |
+| عنوان الموقع | [أربيل — المنطقة — الشارع] |
+| اسم المسؤول | [الاسم] |
+| رقم التواصل | [الرقم] |
+| الاستهلاك الشهري الحالي | ~[X,000] kWh |
+| تكلفة الكهرباء الشهرية الحالية | ~$[X,000] |
 
 ---
 
-## 3. Situation Analysis
+## 3. تحليل الاستهلاك الكهربائي الحالي
 
-### Current State
-[DESCRIBE_CURRENT_TOOLS_PROCESSES_AND_PAIN_POINTS]
+### 3.1 مصادر الطاقة الحالية
 
-- **Process:** [HOW_THEY_CURRENTLY_HANDLE_THE_FUNCTION]
-- **Tools:** [CURRENT_TOOLS_AND_SYSTEMS]
-- **Team:** [WHO_IS_INVOLVED_AND_THEIR_ROLES]
-- **Challenges:** [SPECIFIC_PAIN_POINTS_FROM_DISCOVERY]
+| المصدر | الاستهلاك الشهري | التكلفة التقريبية |
+|--------|----------------|-----------------|
+| كهرباء حكومية (KRI/DEQ) | [X,000] kWh | $[X,000] |
+| مولد ديزل (طاقم A) | [X,000] kWh | $[X,000] |
+| مولد ديزل (طاقم B) | [X,000] kWh | $[X,000] |
+| **الإجمالي** | **[X,000] kWh** | **$[X,000]** |
 
-### Impact Assessment
+### 3.2 تكاليف إضافية مرتبطة بالمولدات
 
-| Impact Area         | Current Cost / Risk                    |
-| ------------------- | -------------------------------------- |
-| Revenue             | [LOST_REVENUE_OR_MISSED_OPPORTUNITY]   |
-| Productivity        | [HOURS_WASTED_OR_INEFFICIENCY]         |
-| Risk                | [COMPLIANCE_SECURITY_OPERATIONAL_RISK] |
-| Customer Experience | [IMPACT_ON_END_CUSTOMERS]              |
-
-### Desired Future State
-[DESCRIBE_WHAT_SUCCESS_LOOKS_LIKE — their vision for the ideal outcome,
-as expressed during discovery. 2-3 sentences.]
+- صيانة المولدات: ~$[X,000]/سنة
+- استبدال المولدات (كل 7-10 سنوات): ~$[X,000]
+- **إجمالي تكلفة الطاقة الفعلية السنوية: ~$[X,000]**
 
 ---
 
-## 4. Proposed Solution
+## 4. المنظومة الشمسية المقترحة
 
-### Overview
-[HIGH_LEVEL_DESCRIPTION of your proposed solution and how it addresses
-each identified challenge. 3-4 sentences.]
+### 4.1 المواصفات التقنية
 
-### Key Capabilities
+| المكوّن | المواصفات | الكمية |
+|--------|----------|--------|
+| **الألواح الشمسية** | [ماركة] — [X] Wp | [X] لوح |
+| **محوّل الطاقة (Inverter)** | [ماركة] — [X] kW | [X] وحدة |
+| **نظام التركيب** | هيكل [نوع السطح] — ألومنيوم | [X] م² |
+| **لوحة كهربائية** | [المواصفات] | 1 |
+| **كابلات وتوصيلات** | [المواصفات] | — |
+| **نظام المراقبة** | [ماركة] — مراقبة عن بُعد | 1 |
+| *(اختياري)* **بطاريات تخزين** | [ماركة] — [X] kWh | [X] وحدة |
 
-**[CAPABILITY_1_NAME]**
-[DESCRIPTION — what it does and how it solves PAIN_POINT_1. 2-3 sentences.]
+**قدرة النظام الإجمالية:** [X] kWp
 
-**[CAPABILITY_2_NAME]**
-[DESCRIPTION — what it does and how it solves PAIN_POINT_2. 2-3 sentences.]
+### 4.2 الإنتاج المتوقع
 
-**[CAPABILITY_3_NAME]**
-[DESCRIPTION — what it does and how it solves PAIN_POINT_3. 2-3 sentences.]
-
-### Why [YOUR_COMPANY]
-
-1. **[DIFFERENTIATOR_1]:** [EXPLANATION — why this matters for the client]
-2. **[DIFFERENTIATOR_2]:** [EXPLANATION]
-3. **[DIFFERENTIATOR_3]:** [EXPLANATION]
-
----
-
-## 5. Scope of Work
-
-### Phase 1: [PHASE_NAME — e.g., Discovery & Setup] — [DURATION]
-- [DELIVERABLE_1]
-- [DELIVERABLE_2]
-- [DELIVERABLE_3]
-- **Milestone:** [PHASE_1_MILESTONE]
-
-### Phase 2: [PHASE_NAME — e.g., Implementation] — [DURATION]
-- [DELIVERABLE_4]
-- [DELIVERABLE_5]
-- [DELIVERABLE_6]
-- **Milestone:** [PHASE_2_MILESTONE]
-
-### Phase 3: [PHASE_NAME — e.g., Optimization & Handoff] — [DURATION]
-- [DELIVERABLE_7]
-- [DELIVERABLE_8]
-- [DELIVERABLE_9]
-- **Milestone:** [PHASE_3_MILESTONE]
-
-### Out of Scope
-The following are explicitly excluded from this engagement:
-- [EXCLUSION_1]
-- [EXCLUSION_2]
-- [EXCLUSION_3]
+| المقياس | القيمة |
+|--------|--------|
+| متوسط ساعات الشمس/يوم في أربيل | 5.5 - 6.5 ساعة |
+| الإنتاج الشهري المتوقع | ~[X,000] kWh |
+| الإنتاج السنوي المتوقع | ~[X,000] kWh |
+| نسبة تغطية الاستهلاك | ~[X]% |
+| معدل تدهور الأداء السنوي | <0.5% |
 
 ---
 
-## 6. Timeline
+## 5. التحليل المالي
 
-| Week    | Phase                 | Key Activities              | Milestone           |
-| ------- | --------------------- | --------------------------- | ------------------- |
-| 1-2     | Discovery & Setup     | [ACTIVITIES]                | [MILESTONE]         |
-| 3-6     | Implementation        | [ACTIVITIES]                | [MILESTONE]         |
-| 7-8     | Testing & QA          | [ACTIVITIES]                | [MILESTONE]         |
-| 9-10    | Optimization          | [ACTIVITIES]                | [MILESTONE]         |
-| 11-12   | Handoff & Training    | [ACTIVITIES]                | [MILESTONE]         |
+### 5.1 مقارنة التكاليف
 
-**Estimated Start Date:** [START_DATE]
-**Estimated Completion:** [END_DATE]
+| السيناريو | التكلفة الشهرية | التكلفة السنوية | التكلفة على 10 سنوات |
+|-----------|--------------|--------------|-------------------|
+| الوضع الحالي (بدون تغيير) | $[X,000] | $[X,000] | $[X,000] |
+| مع النظام الشمسي | $[X,000] | $[X,000] | $[X,000] |
+| **الوفر الإجمالي** | **$[X,000]** | **$[X,000]** | **$[X,000]** |
 
-*Timeline assumes timely access to stakeholders, systems, and data as outlined
-in the assumptions section.*
+### 5.2 المؤشرات المالية الرئيسية
 
----
-
-## 7. Investment
-
-### Option A: [TIER_NAME — e.g., Essential]
-
-| Item                 | Details                        | Price         |
-| -------------------- | ------------------------------ | ------------- |
-| [LINE_ITEM_1]        | [DESCRIPTION]                  | $[AMOUNT]     |
-| [LINE_ITEM_2]        | [DESCRIPTION]                  | $[AMOUNT]     |
-| [LINE_ITEM_3]        | [DESCRIPTION]                  | $[AMOUNT]     |
-| **Total**            |                                | **$[TOTAL]**  |
-
-### Option B: [TIER_NAME — e.g., Professional] *(Recommended)*
-
-| Item                 | Details                        | Price         |
-| -------------------- | ------------------------------ | ------------- |
-| Everything in Essential | Plus:                       |               |
-| [LINE_ITEM_4]        | [DESCRIPTION]                  | $[AMOUNT]     |
-| [LINE_ITEM_5]        | [DESCRIPTION]                  | $[AMOUNT]     |
-| **Total**            |                                | **$[TOTAL]**  |
-
-### Option C: [TIER_NAME — e.g., Enterprise]
-
-| Item                 | Details                        | Price         |
-| -------------------- | ------------------------------ | ------------- |
-| Everything in Professional | Plus:                    |               |
-| [LINE_ITEM_6]        | [DESCRIPTION]                  | $[AMOUNT]     |
-| [LINE_ITEM_7]        | [DESCRIPTION]                  | $[AMOUNT]     |
-| **Total**            |                                | **$[TOTAL]**  |
-
-**Payment Terms:** [TERMS — e.g., 50% upfront, 25% at Phase 2 milestone, 25% on completion]
+| المؤشر | القيمة |
+|--------|--------|
+| تكلفة النظام الإجمالية (EPC) | $[X,000] |
+| الوفر الشهري | $[X,000] |
+| الوفر السنوي | $[X,000] |
+| **فترة الاسترداد** | **[X-X] سنوات** |
+| العائد على الاستثمار (20 سنة) | [X]% |
+| صافي الوفر على 20 سنة | $[X,000] |
 
 ---
 
-## 8. ROI Projection
+## 6. خيارات التعاقد
 
-### Quantified Benefits
+### الخيار أ: EPC — توريد وتركيب كامل
 
-| Benefit Area         | Conservative Est. | Likely Est.    | Optimistic Est. |
-| -------------------- | ------------------ | -------------- | --------------- |
-| [BENEFIT_1]          | $[AMOUNT]          | $[AMOUNT]      | $[AMOUNT]       |
-| [BENEFIT_2]          | $[AMOUNT]          | $[AMOUNT]      | $[AMOUNT]       |
-| [BENEFIT_3]          | $[AMOUNT]          | $[AMOUNT]      | $[AMOUNT]       |
-| **Total Annual**     | **$[TOTAL]**       | **$[TOTAL]**   | **$[TOTAL]**    |
+**أنت تدفع مبلغاً واحداً وتمتلك النظام بالكامل.**
 
-### Return Timeline
-- **Break-even:** [MONTHS] months (based on conservative estimates)
-- **12-month ROI:** [X]x return on investment
-- **24-month ROI:** [X]x return on investment
+| البند | القيمة |
+|-------|--------|
+| تكلفة النظام الإجمالية | $[X,000] |
+| دفعة أولى (40%) | $[X,000] عند التوقيع |
+| دفعة ثانية (40%) | $[X,000] عند بدء التركيب |
+| دفعة نهائية (20%) | $[X,000] عند التسليم والتشغيل |
 
-### Assumptions
-- [ASSUMPTION_1]
-- [ASSUMPTION_2]
-- [ASSUMPTION_3]
+**مزايا EPC:**
+- ملكية كاملة للنظام
+- أعلى وفورات على المدى البعيد
+- رفع قيمة العقار
 
----
+### الخيار ب: PPA — دفع لكل kWh (بدون دفع مسبق كبير)
 
-## 9. Your Team
+**لا تشتري النظام — تدفع فقط للكهرباء اللي تستهلكها.**
 
-### [TEAM_MEMBER_1_NAME] — [ROLE]
-[BIO — 2-3 sentences highlighting relevant experience and qualifications.
-Focus on experience with similar companies or industries.]
+| البند | القيمة |
+|-------|--------|
+| الدفعة الأولى | $[X,000] (تأمين بسيط) |
+| سعر الكهرباء الشمسية | $[X.XX]/kWh (ثابت طوال العقد) |
+| مدة العقد | [15-20] سنة |
+| مقارنة بسعر الديزل الحالي | $0.25-0.40/kWh |
+| **وفرك الفوري** | **[X]% أقل من الديزل** |
 
-### [TEAM_MEMBER_2_NAME] — [ROLE]
-[BIO]
-
-### [TEAM_MEMBER_3_NAME] — [ROLE]
-[BIO]
-
-**Support Model:** [DESCRIBE_ONGOING_SUPPORT — dedicated account manager,
-response times, escalation process, etc.]
+**مزايا PPA:**
+- لا دفع مسبق كبير
+- الصيانة علينا طوال العقد
+- سعر ثابت محمي من ارتفاع أسعار الوقود
+- خيار الشراء بعد [X] سنوات بسعر محدد مسبقاً
 
 ---
 
-## 10. Case Studies
+## 7. جدول التنفيذ
 
-### [CASE_STUDY_1_COMPANY] — [INDUSTRY]
-
-**Challenge:** [BRIEF_CHALLENGE_DESCRIPTION]
-**Solution:** [WHAT_YOU_DID]
-**Results:**
-- [METRIC_1 — e.g., "45% increase in conversion rate"]
-- [METRIC_2 — e.g., "Reduced onboarding time from 3 weeks to 3 days"]
-- [METRIC_3 — e.g., "$2.1M in incremental revenue within 12 months"]
-
-> "[CUSTOMER_QUOTE — brief testimonial from the client]"
-> — [NAME], [TITLE] at [COMPANY]
-
-### [CASE_STUDY_2_COMPANY] — [INDUSTRY]
-
-**Challenge:** [BRIEF_CHALLENGE_DESCRIPTION]
-**Solution:** [WHAT_YOU_DID]
-**Results:**
-- [METRIC_1]
-- [METRIC_2]
-- [METRIC_3]
-
-> "[CUSTOMER_QUOTE]"
-> — [NAME], [TITLE] at [COMPANY]
+| المرحلة | المدة | الوصف |
+|--------|------|-------|
+| توقيع العقد ودفع الأولى | اليوم 1 | بدء إجراءات التراخيص |
+| تصاريح وتراخيص | أسبوعان | نتولى نيابةً عنكم |
+| شراء وتوريد المعدات | 2-3 أسابيع | [المورد / بلد المنشأ] |
+| تركيب الهياكل والألواح | [X] أيام | فريقنا في الموقع |
+| توصيل الكهرباء والاختبار | [X] أيام | مع شبكة المنشأة الحالية |
+| **تسليم وتشغيل** | **[اليوم X]** | **بدء التوليد الكامل** |
+| **المدة الإجمالية من التوقيع** | **[4-8 أسابيع]** | |
 
 ---
 
-## 11. Next Steps
+## 8. الضمانات وخدمة ما بعد البيع
 
-To move forward, here's what we recommend:
+| العنصر | فترة الضمان |
+|--------|------------|
+| الألواح الشمسية — ضمان المنتج | 12 سنة |
+| الألواح الشمسية — ضمان الأداء (>80%) | 25 سنة |
+| محوّل الطاقة (Inverter) | 10 سنوات |
+| هياكل التركيب | 10 سنوات |
+| أعمال التوصيل الكهربائي | 5 سنوات |
+| عقد الصيانة السنوية | السنة الأولى مجاناً |
 
-| Step | Action                                    | Owner                | By When        |
-| ---- | ----------------------------------------- | -------------------- | -------------- |
-| 1    | Review proposal and share feedback        | [CLIENT_CONTACT]     | [DATE]         |
-| 2    | Proposal Q&A / follow-up call             | Both teams           | [DATE]         |
-| 3    | Internal alignment and approval           | [CLIENT_TEAM]        | [DATE]         |
-| 4    | Sign agreement and schedule kickoff       | Both teams           | [DATE]         |
-| 5    | Kickoff meeting and Phase 1 start         | [YOUR_TEAM]          | [DATE]         |
+**خدمة الطوارئ:** 24/7 — وقت استجابة [X] ساعات في أربيل
 
-**Questions?** Contact [YOUR_NAME] at [YOUR_EMAIL] or [YOUR_PHONE].
+**نظام المراقبة:** مراقبة عن بُعد للأداء — تقارير شهرية تلقائية
 
 ---
 
-*This proposal is confidential and intended solely for [CLIENT_COMPANY_NAME].
-Valid until [EXPIRATION_DATE]. [YOUR_COMPANY_NAME] reserves the right to
-modify scope and pricing after expiration.*
+## 9. مؤهلات شركتنا
+
+- **[X] مشروع منجز** في إقليم كردستان
+- **[X] MW** إجمالي قدرة مركّبة
+- فريق هندسي معتمد + [الشهادات ذات الصلة]
+- معتمدون من: [ذكر الماركات الرئيسية: LONGi, Huawei, SMA...]
+- مراجع جاهزة للزيارة في أربيل
+
+---
+
+## 10. الخطوة التالية
+
+للمضي قدماً، نقترح:
+
+**1.** مراجعة هذا العرض مع فريقكم (خلال 5 أيام)
+**2.** اجتماع للإجابة على أي تساؤلات ومراجعة الأرقام التفصيلية
+**3.** توقيع العقد وتحديد جدول التنفيذ
+
+للتواصل:
+- **واتساب/هاتف:** [رقم]
+- **بريد إلكتروني:** [البريد]
+- **العنوان:** [أربيل — المنطقة]
+
+---
+
+## 11. البنود والشروط
+
+- هذا العرض صالح لمدة **30 يوماً** من تاريخ الإصدار
+- الأسعار بالدولار الأمريكي ($)، ما لم يُتفق على خلاف ذلك
+- التعديلات على المواصفات قد تؤثر على السعر النهائي
+- يمكن توفير خيارات تمويل بالتنسيق مع البنوك المعتمدة في KRI
+
+---
+
+*شكراً لثقتكم. نحن نلتزم بتقديم أفضل حلول الطاقة الشمسية في أربيل وكردستان.*
+
+---
+**[اسم الشركة] | [الموقع الإلكتروني] | [رقم الهاتف] | أربيل، كردستان العراق**

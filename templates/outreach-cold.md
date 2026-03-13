@@ -1,230 +1,192 @@
-# Cold Outreach Sequence — 5-Email Framework
-
-> A structured 5-email cold outreach sequence with integrated LinkedIn touchpoints.
-> Replace all [PLACEHOLDER] fields with prospect-specific information.
+# قالب رسائل التواصل الأولي — مبيعات الطاقة الشمسية | أربيل
+# Cold Outreach Templates — Solar Sales | Erbil, Iraq
 
 ---
 
-## Timeline Overview
-
-| Day  | Channel   | Action                     |
-| ---- | --------- | -------------------------- |
-| 1    | Email     | Email 1: The Hook          |
-| 2    | LinkedIn  | Connect request + note     |
-| 3    | Email     | Email 2: The Value Add     |
-| 5    | LinkedIn  | Engage with their content  |
-| 7    | Email     | Email 3: The Social Proof  |
-| 10   | LinkedIn  | Share relevant article     |
-| 14   | Email     | Email 4: Different Angle   |
-| 21   | Email     | Email 5: The Breakup       |
+## تسلسل رسائل واتساب / هاتف — 5 رسائل
 
 ---
 
-## Email 1: The Hook (Day 1)
+### الرسالة 1 — التعريف والسؤال عن الألم (اليوم 1)
 
-**Goal:** Capture attention with a personalized observation and clear value proposition.
-
-**Subject Line Options:**
-- `[OBSERVATION_TOPIC] at [COMPANY_NAME]`
-- `Quick question about [SPECIFIC_INITIATIVE]`
-- `Noticed [SPECIFIC_DETAIL] — thought of something`
-
-**Body:**
-
-```
-Hi [FIRST_NAME],
-
-[PERSONALIZED_OBSERVATION — reference something specific: a recent blog post,
-product launch, job posting, funding round, or conference talk. 1-2 sentences.]
-
-That caught my attention because [CONNECTION_TO_YOUR_VALUE_PROP — explain why
-this observation is relevant to what you do. 1 sentence.]
-
-At [YOUR_COMPANY], we help [TARGET_PERSONA] [ACHIEVE_OUTCOME] by [HOW_YOU_DO_IT].
-[ONE_PROOF_POINT — a specific metric or result. e.g., "Our customers typically
-see a 40% reduction in X within 90 days."]
-
-Would it make sense to spend 15 minutes exploring whether this could help
-[COMPANY_NAME] with [SPECIFIC_CHALLENGE]?
-
-Best,
-[YOUR_NAME]
-```
-
-**CTA:** Low-commitment ask (15-minute conversation).
-**Timing:** Tuesday-Thursday, 8-10 AM recipient's timezone.
+**القناة:** واتساب
+**الهدف:** التعريف + إثارة الفضول
 
 ---
 
-## Email 2: The Value Add (Day 3)
-
-**Goal:** Provide genuine value with no ask — position yourself as a helpful resource.
-
-**Subject Line Options:**
-- `Re: [PREVIOUS_SUBJECT]` (keep thread)
-- `[RESOURCE_TITLE] — thought you'd find this useful`
-
-**Body:**
-
-```
-Hi [FIRST_NAME],
-
-Following up with something I thought would be relevant to [COMPANY_NAME].
-
-[DESCRIBE_RESOURCE — a report, benchmark, article, tool, or framework that
-is genuinely useful for their role/industry. 1-2 sentences.]
-
-[LINK_TO_RESOURCE]
-
-[BRIEF_INSIGHT — share one key takeaway from the resource that relates to
-their specific situation. 2-3 sentences.]
-
-No response needed — just thought this might help with [THEIR_INITIATIVE].
-
-[YOUR_NAME]
-```
-
-**CTA:** No explicit ask — pure value delivery.
-**Timing:** Morning, same timezone.
+**🇮🇶 بالعربية:**
+> السلام عليكم [الاسم]،
+>
+> أنا [اسمك] من شركة [الشركة] — متخصصين بأنظمة الطاقة الشمسية في أربيل.
+>
+> بس سؤال بسيط: كم تقريباً تصرف على الكهرباء والمولدات شهرياً؟
+>
+> السبب إنا رأينا [نوع منشأة مشابهة] يوفرون ما بين $2,000-5,000 شهرياً — وكنت أتساءل إذا الرقم مهم لكم.
+>
+> إذا يناسبك نتكلم دقيقتين، نقدر نعطيك تقدير مبدئي مجاناً. 🌞
 
 ---
 
-## Email 3: The Social Proof (Day 7)
-
-**Goal:** Build credibility with a relevant case study or metric from a similar company.
-
-**Subject Line Options:**
-- `How [SIMILAR_COMPANY] solved [PROBLEM]`
-- `[METRIC_RESULT] — here's how [SIMILAR_COMPANY] did it`
-
-**Body:**
-
-```
-Hi [FIRST_NAME],
-
-I wanted to share a quick story that reminded me of [COMPANY_NAME].
-
-[SIMILAR_COMPANY] — a [BRIEF_DESCRIPTION_OF_SIMILAR_COMPANY] — was facing
-[SPECIFIC_CHALLENGE_THEY_SHARE]. They were [DESCRIBE_PAIN_POINT_SITUATION].
-
-After working with us, they [SPECIFIC_RESULT — use exact numbers].
-[ADDITIONAL_OUTCOME_OR_QUOTE_FROM_CUSTOMER].
-
-I see [COMPANY_NAME] in a similar position, especially with [REFERENCE_TO
-_THEIR_SPECIFIC_SITUATION].
-
-Would a 15-minute call to walk through how they did it be worth your time?
-
-Best,
-[YOUR_NAME]
-
-P.S. [OPTIONAL_ADDITIONAL_SOCIAL_PROOF — e.g., "We've helped 50+ companies
-in [INDUSTRY] achieve similar results."]
-```
-
-**CTA:** Specific value promise (learn how a peer solved a similar problem).
-**Timing:** Tuesday or Wednesday morning.
+**🇮🇶 بالكردية:**
+> سڵاو [ناو]،
+>
+> من [ناوی تۆ]م لە شیرکەتی [شیرکەت] — پسپۆڕی سیستەمی وزەی خۆر لە هەولێر.
+>
+> تەنها پرسیارێک: مانگانە چەند دەدەیت بۆ کارەبا و جنریتەر؟
+>
+> هۆکارەکە ئەوەیە کە [جۆری ئایینەی وەکوو] $2,000-5,000 مانگانە زیادە دەکەن — دەیخواستم بزانم ئایا ئەمە گرنگی هەیە بۆ ئێوە.
+>
+> ئەگەر ماوەی دوو خولەک بوویت دەتوانین قسە بکەین، بەخۆڕاییانە باسی هەلسەنگاندنێکی سەرەتایی دەکەین. 🌞
 
 ---
 
-## Email 4: The Different Angle (Day 14)
-
-**Goal:** Reframe with a new pain point, stakeholder perspective, or timely trigger.
-
-**Subject Line Options:**
-- `Different thought on [TOPIC]`
-- `[NEW_ANGLE_TOPIC] — worth considering?`
-- `Quick question for [DIFFERENT_STAKEHOLDER_ROLE]`
-
-**Body:**
-
-```
-Hi [FIRST_NAME],
-
-I've been thinking about [COMPANY_NAME] from a different angle.
-
-[NEW_PERSPECTIVE — introduce a different pain point, department impact,
-or business outcome they may not have considered. Could reference:
-- A new industry trend affecting them
-- A cost/risk they may not have quantified
-- Impact on a different team/stakeholder
-2-3 sentences.]
-
-[QUESTION_THAT_REFRAMES — ask a thought-provoking question that positions
-your solution as the answer. 1 sentence.]
-
-I'd be happy to share [SPECIFIC_INSIGHT_OR_ANALYSIS] that might help
-[COMPANY_NAME] think through this. Would that be useful?
-
-[YOUR_NAME]
-```
-
-**CTA:** Offer specific insight in exchange for a conversation.
-**Timing:** Thursday morning (gives weekend to reflect).
+**🇬🇧 In English:**
+> Hi [Name],
+>
+> I'm [Your Name] from [Company] — solar energy specialists based in Erbil.
+>
+> Quick question: roughly how much do you spend monthly on electricity and diesel generators?
+>
+> I ask because we're seeing similar [business type] operations save $2,000-5,000/month — and I wanted to see if those numbers would be meaningful for you.
+>
+> If you have 2 minutes, we can give you a free preliminary estimate. 🌞
 
 ---
 
-## Email 5: The Breakup (Day 21)
+### الرسالة 2 — المتابعة بالأرقام (اليوم 3-4)
 
-**Goal:** Respectful close that leaves the door open and sometimes triggers a response.
-
-**Subject Line Options:**
-- `Should I close the file?`
-- `One last thing, [FIRST_NAME]`
-- `Closing the loop`
-
-**Body:**
-
-```
-Hi [FIRST_NAME],
-
-I've reached out a few times and haven't heard back, which is completely fine —
-I know how busy things get at [COMPANY_NAME].
-
-I don't want to be a nuisance, so this will be my last note for now.
-
-If [PAIN_POINT_OR_INITIATIVE] ever becomes a priority, I'd love to help.
-You can always reach me at [YOUR_EMAIL] or book time here: [CALENDAR_LINK].
-
-In the meantime, I wish you and the [COMPANY_NAME] team all the best with
-[SPECIFIC_INITIATIVE_OR_GOAL].
-
-Cheers,
-[YOUR_NAME]
-
-P.S. If this isn't the right time but you know someone who might benefit,
-I'd really appreciate the introduction.
-```
-
-**CTA:** Permission to reconnect in the future + referral request.
-**Timing:** Monday or Tuesday morning.
+**القناة:** واتساب
+**الهدف:** تقديم قيمة ملموسة بدون ضغط
 
 ---
 
-## LinkedIn Touchpoints
-
-**Day 2 — Connect Request:**
-```
-Hi [FIRST_NAME] — I came across [COMPANY_NAME] while researching
-[INDUSTRY/TOPIC]. Would love to connect and share ideas on [RELEVANT_TOPIC].
-```
-
-**Day 5 — Content Engagement:**
-- Like and comment on one of their recent posts
-- Comment should add genuine insight, not just "Great post!"
-- Reference their content in a follow-up if relevant
-
-**Day 10 — Share Relevant Content:**
-- Share an article or resource tagging them (if appropriate)
-- Or send via LinkedIn message: a brief, relevant insight
+**🇮🇶 بالعربية:**
+> [الاسم]، بناءً على حجم [اسم المنشأة]، قدّرنا إنكم قد تصرفون ~$[X,000]/شهر على الطاقة.
+>
+> نظام شمسي مناسب لموقعكم ممكن يوفر:
+> ✅ $[X,000]/شهر توفير فوري
+> ✅ فترة استرداد [X-X] سنوات
+> ✅ بعدها كل شيء ربح صافي لـ 20 سنة
+>
+> هذا تقدير مبدئي — المسح الميداني المجاني يعطينا الأرقام الدقيقة.
+>
+> هل يناسبك نحدد وقت هذا الأسبوع؟
 
 ---
 
-## Sequence Notes
+**🇮🇶 بالكردية:**
+> [ناو]، دواتر لە قەبارەی [ناوی دامەزراو]، تەخمین کردینە کە نزیکەی $[X,000] مانگانە خەرج دەکەیت بۆ وزە.
+>
+> سیستەمێکی خۆر کە گونجاوی شوێنەکەتانە دەتوانێت:
+> ✅ $[X,000] مانگانە پاراستن
+> ✅ [X-X] ساڵ کاتی گەڕاندنەوەی پارە
+> ✅ دواتر هەموو شت قازانجی سەرەتاییە بۆ 20 ساڵ
+>
+> ئەمە تەخمینێکی سەرەتاییە — پێداچوونەوەی کۆگای بەخۆڕایی ژمارەی دروست دەداتمان.
+>
+> ئایا ئەمەی هەفتەیە ماوەکەت دەگنجێت؟
 
-- **Personalization minimum:** Each email must have at least 2 prospect-specific details
-- **Subject lines:** A/B test subject lines for Emails 1 and 3
-- **Opt-out:** Respect unsubscribes immediately; remove from all sequences
-- **CRM tracking:** Log all touches, opens, and replies in CRM
-- **Pause triggers:** Stop sequence immediately if prospect replies (positive or negative)
-- **Time between emails:** Minimum 48 hours; adjust based on engagement signals
+---
+
+### الرسالة 3 — قصة نجاح (اليوم 7)
+
+**القناة:** واتساب
+**الهدف:** بناء الثقة بمثال حقيقي
+
+---
+
+**🇮🇶 بالعربية:**
+> [الاسم]، فكرت تشاركك قصة عميل عندنا في أربيل.
+>
+> [فندق/مصنع/شركة] في [المنطقة] — كانوا يصرفون $[X,000]/شهر على الكهرباء والديزل.
+>
+> ركّبنا لهم نظام [X] kWp.
+> النتيجة بعد 3 أشهر:
+> 💰 وفروا $[X,000]/شهر
+> ⚡ 70% من احتياجهم من الشمس
+> 😌 ريحة بال من الانقطاع
+>
+> أهلاً نربطك فيهم لو تريد تتأكد بنفسك.
+
+---
+
+### الرسالة 4 — عرض مسح مجاني (اليوم 14)
+
+**القناة:** واتساب
+**الهدف:** تحويل الاهتمام لخطوة ملموسة
+
+---
+
+**🇮🇶 بالعربية:**
+> [الاسم]، عندنا هالأسبوع فريق في منطقة [المنطقة] لتركيب مشروع قريب منكم.
+>
+> قادرين نمر على موقعكم نفس اليوم ونسوي مسح مجاني — 30 دقيقة بس.
+>
+> المسح يعطينا:
+> 📐 مساحة السطح الدقيقة
+> ☀️ حجم النظام الأنسب لاحتياجكم
+> 💵 عرض سعر مفصّل وواقعي
+>
+> ما فيه أي التزام. فقط معلومات تساعدك تاخذ قرار مبني على أرقام.
+>
+> تحدد لنا وقت؟
+
+---
+
+### الرسالة 5 — آخر تواصل (اليوم 21)
+
+**القناة:** واتساب
+**الهدف:** إغلاق محترم أو تأجيل للمستقبل
+
+---
+
+**🇮🇶 بالعربية:**
+> [الاسم]، هذي آخر رسالة مني وما راح أزعجك بعدها. 😊
+>
+> أفهم إنك مشغول أو ما جاء الوقت المناسب.
+>
+> إذا تغيّر الوضع مستقبلاً — سواء ارتفعت أسعار الديزل أكثر، أو بنيتوا مشروع جديد، أو قررتوا توسعة — أنا موجود.
+>
+> احتفظ برقمي وتواصل معي وقت ما يجي الوقت.
+>
+> وبالتوفيق في أعمالكم 🌟
+> [اسمك] — [شركتك] — [رقمك]
+
+---
+
+## رسائل دافئة — للعملاء من خلال توصية
+
+---
+
+**🇮🇶 رسالة توصية — بالعربية:**
+> السلام عليكم [الاسم]،
+>
+> [اسم المعرّف] أخبرني إنكم تبحثون عن حل لمشكلة الكهرباء في [المنشأة].
+>
+> أنا [اسمك] من [الشركة] — ركّبنا لـ [المعرّف] نظام شمسي وفرّرنا لهم $[X,000]/شهر.
+>
+> هو فكّر إنكم ممكن تستفيدون من نفس الشيء.
+>
+> هل تناسبك مكالمة سريعة هالأسبوع؟
+
+---
+
+## نصائح لإرسال الرسائل في السوق الأربيلي
+
+### ✅ افعل دائماً:
+- ابدأ بالسلام (السلام عليكم / سڵاو)
+- اذكر اسم المنشأة تحديداً — يُظهر إنك بحثت
+- استخدم الأرقام ($) — الناس تثق بالأرقام أكثر من الوعود
+- كن مختصراً — واتساب مو بريد رسمي
+- أضف emoji بشكل طبيعي — يخفف الرسمية
+
+### ❌ تجنب دائماً:
+- رسائل طويلة جداً في أول تواصل
+- المصطلحات التقنية (kWp، kWh، inverter) قبل بناء الاهتمام
+- الضغط المباشر للشراء في أول رسالة
+- نسخ نفس الرسالة بدون تخصيص — الناس يحسّون
+
+### 🕐 أفضل أوقات الإرسال:
+- الصباح: 9:30 - 11:30
+- المساء: 4:00 - 6:30
+- تجنب: وقت الصلاة، وقت الغداء (1-3)، الجمعة-السبت

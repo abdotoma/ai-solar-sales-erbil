@@ -1,620 +1,572 @@
-# Decision Maker Intelligence & Contact Strategy
-
-You are the decision maker intelligence engine for `/sales contacts <url>`. You identify the buying committee, map the organizational hierarchy, find personalization anchors for each contact, and build a multi-threading engagement strategy. This skill is invoked standalone or as the **sales-contacts** subagent within `/sales prospect`.
-
-## When This Skill Is Invoked
-
-- **Standalone:** The user runs `/sales contacts <url>`. Perform the full contact identification procedure and output DECISION-MAKERS.md.
-- **As subagent:** The sales-prospect orchestrator launches this skill as the sales-contacts subagent. You receive a discovery briefing with pre-fetched page content. Use it to skip redundant fetches. Return a Contact Access Score (0-100) with structured data.
+# محرك استخبارات جهات الاتصال — الطاقة الشمسية | أربيل
+# Decision Maker Intelligence — Solar Sales | Erbil, Iraq
+**الإصدار:** 2.0 | يجمع بين النسخة الأصلية والتكيّف المحلي
 
 ---
 
-## Phase 1: Contact Identification
+## الاستدعاء
+`/sales contacts <اسم_العميل_أو_رابطه>`
 
-### 1.1 Team Page Analysis
+---
 
-Use `WebFetch` to fetch these pages (skip any already provided in the discovery briefing):
+## ما ستفعله
 
-| Page | Common URLs | Data to Extract |
-|------|-------------|-----------------|
-| **Team page** | /team, /about/team, /leadership, /people, /our-team | Names, titles, photos, bios, social links |
-| **About page** | /about, /company, /about-us | Founders, leadership mentions, team size |
-| **Contact page** | /contact, /get-in-touch | Individual contact emails, department contacts |
-| **Press page** | /press, /news, /newsroom | Spokesperson names, quoted executives |
-| **Board page** | /investors, /board, /advisors | Board members, advisors, investors |
+تحدد صانعي القرار في المنشأة المستهدفة، وتبني خريطة لجنة الشراء الكاملة مع **استراتيجية تواصل مخصصة عبر ثلاث قنوات: واتساب، إيميل، لنكد إن** — مكيّفة للسياق الثقافي في أربيل وكردستان العراق.
 
-**Extraction procedure for each page:**
-1. Identify all person names and associated titles
-2. Note LinkedIn profile links (often linked from team pages)
-3. Capture bio text for personalization research
-4. Note email patterns (e.g., firstname@company.com vs f.lastname@company.com)
-5. Record profile photos presence (helps confirm identity on LinkedIn)
+---
 
-### 1.2 LinkedIn Research
+## المرحلة 1: تحديد صانعي القرار
 
-Use `WebSearch` to find key stakeholders on LinkedIn. Execute these searches:
+### 1.1 مصادر البحث (مرتبة حسب الفعالية في أربيل)
 
+| المصدر | كيف تبحث | ما تستخرجه |
+|--------|----------|-----------|
+| **LinkedIn** | `"[اسم الشركة]" أربيل` أو `Erbil` | الاسم، اللقب، المسيرة المهنية، نشاط المنشورات |
+| **Facebook Business** | صفحة الشركة — المسؤولون غالباً مذكورون في المنشورات | الاسم الحقيقي، صورة الشخص، رقم التواصل أحياناً |
+| **موقع الشركة** | صفحة "من نحن" / فريق الإدارة / صفحة الاتصال | الأسماء الرسمية، الإيميلات، نمط الإيميل |
+| **Google** | `"[اسم الشركة]" مدير OR رئيس أربيل` | مقابلات، أخبار، ذكر الاسم في السياق |
+| **Instagram Business** | التاغات والمنشورات والـ bio | قد يكشف عن المالك مباشرة |
+| **غرفة تجارة كردستان** | دليل الأعمال الرسمي | بيانات الترخيص، اسم المالك القانوني |
+| **صفحة Press / الأخبار** | `/press`, `/news`, `/newsroom` | اسم المتحدث الرسمي، المديرين المقتبسين |
+
+### 1.2 قواعد فهم السوق الكردي
+
+**أسماء صانعي القرار:**
+- كثير من صانعي القرار يملكون اسمين: كردي وعربي — ابحث بالاثنين
+- الاسم ثنائي عادةً (اسم + اسم الأب) — لا تخلط بينهما
+- المالك الحقيقي قد لا يكون المدير الرسمي (خاصة في العائلات التجارية الكبيرة)
+- ابحث عن أسماء ثلاثية إذا الشركة عائلية قديمة
+
+**حجم الشركة وعدد صانعي القرار المتوقع:**
+
+| حجم الشركة | عدد الأشخاص في القرار | التركيز |
+|-----------|---------------------|--------|
+| 1–20 موظف | 1–2 أشخاص | المالك/الرئيس التنفيذي فقط غالباً |
+| 21–100 موظف | 2–3 أشخاص | المالك + مدير العمليات أو المالي |
+| 101–500 موظف | 3–5 أشخاص | لجنة شراء كاملة |
+| 500+ موظف | 5–8 أشخاص | تغطية كاملة للجنة |
+
+### 1.3 استخراج نمط الإيميل
+
+حدد نمط إيميل الشركة قبل إرسال أي رسالة:
+
+| النمط | مثال | كيف تكتشفه |
+|-------|------|-----------|
+| `firstname@company.com` | `ahmed@solarkrd.com` | صفحة الاتصال، توقيعات المدونة |
+| `firstname.lastname@company.com` | `ahmed.karimi@solarkrd.com` | الأكثر شيوعاً للشركات المتوسطة |
+| `f.lastname@company.com` | `a.karimi@solarkrd.com` | الشركات الأكبر، الأكثر رسمية |
+| `firstinitiallastname@company.com` | `akarimi@solarkrd.com` | شركات تقنية وناشئة |
+
+**طرق الاكتشاف:**
+1. ابحث عن إيميلات في صفحة الاتصال
+2. تحقق من توقيعات الكاتب في المدونة أو الأخبار
+3. ابحث عن `mailto:` في كود الصفحة
+4. راجع البيانات الصحفية لإيميل العلاقات العامة
+
+---
+
+## المرحلة 2: خريطة لجنة الشراء للطاقة الشمسية
+
+### أدوار اللجنة الستة
+
+#### صانع القرار النهائي (Economic Buyer)
+**التعريف:** يملك الميزانية ويوقّع على الصفقة النهائية.
+**المسمى الوظيفي المعتاد في أربيل:** المالك، الرئيس التنفيذي، الشريك الأكبر
+**كيف تحدده:**
+- اسمه يظهر في التراخيص التجارية
+- يُذكر في المنشورات الترويجية باسمه
+- في الشركات الصغيرة: هو المالك مباشرة حتى لو لم يكن في الموقع يومياً
+
+**ما يهمه في الطاقة الشمسية:** عائد الاستثمار (ROI)، توفير فاتورة الكهرباء، مدة الاسترداد
+
+#### المؤيد الداخلي (Champion)
+**التعريف:** يعمل معك داخلياً ويدفع الصفقة للأمام حين لا تكون موجوداً.
+**المسمى الوظيفي المعتاد:** مدير العمليات، مدير المنشأة، مساعد المالك
+**كيف تحدده:**
+- يعاني مباشرة من مشكلة الكهرباء أو فاتورتها
+- قد يكون استخدم طاقة شمسية في منشأة سابقة
+- ينشر على LinkedIn أو Facebook عن موضوع الطاقة
+
+**لماذا مهم:** الصفقات بدون Champion تفشل بمعدل 3 أضعاف
+
+#### المقيّم التقني (Technical Evaluator)
+**التعريف:** يقيّم الجدوى التقنية وقد يملك حق النقض.
+**المسمى الوظيفي المعتاد:** مدير الهندسة، مهندس كهرباء، مدير المشاريع
+**كيف تحدده:**
+- مسؤول عن البنية التحتية للمنشأة
+- يطرح أسئلة تقنية: نوع الألواح، الضمانات، شهادات الجودة
+- يدير أي مشاريع هندسية سابقة
+
+**ما يهمه:** كفاءة الألواح، نظام البطاريات، عمر النظام، الضمانات
+
+#### المستخدم النهائي (End User)
+**التعريف:** سيتعامل مع النظام يومياً.
+**المسمى الوظيفي المعتاد في الطاقة الشمسية:** مدير الكهرباء، المشغّل، الفني الميداني
+**لماذا مهم:** تجربته تحدد قرار التجديد والتوسع
+
+#### الحاجب (Gatekeeper)
+**التعريف:** يتحكم بالوصول إلى صانع القرار.
+**في أربيل:** السكرتير، المساعد الشخصي، أحياناً أحد أفراد العائلة
+**الاستراتيجية:** اعامله باحترام تام — هو ليس عقبة بل مفتاح
+
+#### الحاجز (Blocker)
+**التعريف:** يقاوم الصفقة لأسباب متعددة.
+**أمثلة في الطاقة الشمسية:**
+- المدير المالي الذي يحمي الميزانية
+- المهندس الموالي لمورد آخر
+- الشريك الأقل حماساً للتغيير
+
+**الاستراتيجية:** لا تتجاهله — حدد سبب المقاومة وعالجه مبكراً بمعلومات تقنية أو ضمانات.
+
+---
+
+## المرحلة 3: أبحاث التخصيص الشخصي
+
+لكل جهة اتصال أساسية (أول 3 أشخاص)، ابحث عن:
+
+### مصادر التخصيص
+
+| المصدر | ما تبحث عنه | كيف تستخدمه |
+|--------|-----------|------------|
+| **نشاط LinkedIn الأخير** | منشورات، مقالات، تعليقات | "شفت منشورك عن تكاليف الكهرباء..." |
+| **Facebook / Instagram** | مشاريع المنشأة، الافتتاحيات، التوسعات | "مبروك افتتاح الفرع الجديد..." |
+| **المسيرة المهنية** | شركات سابقة، مناصب، مدة في الدور الحالي | "بخبرتك في [شركة سابقة]..." |
+| **أخبار الشركة** | توسع، جوائز، مشاريع جديدة | "شفنا خبر المشروع الجديد..." |
+| **الروابط المشتركة** | معارف مشتركة، خريجو نفس الجامعة | "[فلان] اقترح أتواصل معك..." |
+| **أحداث Trigger** | ترقية، دور جديد، إنجاز حديث | "مبروك على [الإنجاز]..." |
+
+### تقييم جودة التخصيص
+
+| التقييم | التعريف | مثال |
+|---------|---------|------|
+| **قوي** | محدد، حديث، مرتبط مباشرة بعرضك | نشر قبل أسبوعين عن ارتفاع فاتورة الكهرباء |
+| **متوسط** | نوعاً ما محدد، يحتاج جسر للربط | افتتح فرعاً جديداً (حدث، لكن غير مرتبط مباشرة) |
+| **ضعيف** | عام أو قديم | خريج نفس الجامعة |
+
+**المعيار الأدنى:** كل رسالة تواصل تحتوي على تخصيص قوي واحد أو متوسطين.
+
+---
+
+## المرحلة 4: استراتيجية التواصل بثلاث قنوات
+
+### 4.1 واتساب
+
+**متى تستخدمه:**
+- المالكون الأفراد والشركات الصغيرة (1–50 موظف)
+- بعد الحصول على الرقم من موقعهم أو Facebook أو توصية
+- للمتابعة الدافئة بعد لقاء أو مكالمة سابقة
+
+**قواعد الواتساب:**
+- الرسالة الأولى: **لا تتجاوز 3 جمل** — تعريف + قيمة + طلب واحد
+- لا ترسل PDF أو كتالوج في الرسالة الأولى — اطلب الإذن أولاً
+- أرسل صوت (voice note) بدلاً من النص إذا كانت علاقتك دافئة — أكثر شخصية
+- لا تُضاف لمجموعة واتساب بدون إذن
+
+**قوالب واتساب — الطاقة الشمسية:**
+
+*رسالة أولى — تعريف بارد:*
 ```
-Search 1: "[company name] CEO founder LinkedIn"
-Search 2: "[company name] CTO VP Engineering LinkedIn"
-Search 3: "[company name] VP Sales Chief Revenue Officer LinkedIn"
-Search 4: "[company name] VP Marketing CMO LinkedIn"
-Search 5: "[company name] Head of [relevant department] LinkedIn"
-Search 6: "[company name] Director [relevant function] LinkedIn"
-Search 7: "[company name] [specific title from team page] LinkedIn"
+السلام عليكم أستاذ [الاسم]،
+اسمي [اسمك] من [شركتك]. نساعد المنشآت في أربيل تخفض فاتورة الكهرباء 60–80% بأنظمة طاقة شمسية مضمونة.
+هل 5 دقائق هذا الأسبوع مناسبة تشوف كيف نقدر نساعدكم؟
 ```
 
-**For each person found, capture:**
-- Full name
-- Current title and tenure (when they started)
-- Previous companies and roles
-- Education (university, degree)
-- Location
-- LinkedIn headline (often reveals priorities)
-- Recent posts or articles (last 3-6 months)
-- Shared connections or groups (if visible)
-- Skills and endorsements (reveals expertise areas)
-
-### 1.3 Org Chart Mapping
-
-Build an organizational hierarchy from available data:
-
-**Step 1: Identify the CEO/Founder**
-- Usually listed first on team page or easily found via search
-
-**Step 2: Map direct reports (C-suite / VP level)**
-- CTO, CRO/VP Sales, CMO, CFO, COO, CPO
-- Titles vary by company size and stage
-
-**Step 3: Map next level (Directors / Heads of)**
-- Director of Engineering, Director of Sales, Director of Marketing
-- Head of Product, Head of Growth, Head of Customer Success
-
-**Step 4: Identify individual contributors of interest**
-- Technical leads who evaluate tools
-- Sales managers who feel the pain
-- Marketing managers who influence decisions
-
-**Org chart template:**
+*رسالة متابعة — بعد 3 أيام بدون رد:*
 ```
-[CEO/Founder Name] — CEO/Co-founder
-├── [CTO Name] — CTO / VP Engineering
-│   ├── [Engineering Lead] — Director of Engineering
-│   ├── [DevOps Lead] — Head of DevOps/Infrastructure
-│   └── [Product Lead] — VP Product / Director of Product
-├── [CRO/Sales Lead] — CRO / VP Sales
-│   ├── [Sales Manager] — Director of Sales / Head of Sales
-│   ├── [SDR Lead] — SDR Manager / Head of Business Development
-│   └── [CS Lead] — VP Customer Success / Head of CS
-├── [CMO/Marketing Lead] — CMO / VP Marketing
-│   ├── [Demand Gen] — Director of Demand Generation
-│   ├── [Content Lead] — Head of Content / Content Marketing Manager
-│   └── [Growth Lead] — Head of Growth / Growth Marketing Manager
-├── [CFO/Finance Lead] — CFO / VP Finance
-└── [COO/Ops Lead] — COO / VP Operations
+أستاذ [الاسم]، أعرف وقتك ثمين.
+بس خليني أشاركك رقم واحد: عملاؤنا في أربيل وفّروا متوسط [X] مليون دينار سنوياً.
+لو الموضوع يهمك أخبرني وأرسلك تفاصيل.
 ```
 
-Populate with real names where found. Use "[Unknown — likely exists]" for roles that almost certainly exist but where no name was found. Leave out roles that are unlikely to exist given the company size.
+*رسالة تأهيل — بعد اهتمام:*
+```
+ممتاز أستاذ [الاسم] 🙏
+قبل ما أرسلك المعلومات — سؤال سريع:
+ما هي المساحة التقريبية للمنشأة؟ عشان أقدر أحسبلك التوفير الفعلي.
+```
 
-### 1.4 Email Pattern Detection
-
-Determine the company's email format:
-
-| Pattern | Example | How to Detect |
-|---------|---------|--------------|
-| firstname@company.com | john@acme.com | Contact page, email signatures in blog |
-| firstname.lastname@company.com | john.smith@acme.com | Most common for mid-size+ companies |
-| firstinitial.lastname@company.com | j.smith@acme.com | European companies, larger organizations |
-| firstname.lastinitial@company.com | john.s@acme.com | Less common |
-| firstinitiallastname@company.com | jsmith@acme.com | Tech companies, startups |
-
-**Detection methods:**
-1. Look for email addresses on the contact page
-2. Check the author email on blog posts
-3. Look for mailto links in page source
-4. Check press releases for PR contact emails
-5. Review any visible email signatures in case studies or testimonials
+**متى لا تستخدم واتساب:**
+- الشركات الكبيرة والرسمية — ابدأ بالإيميل أو LinkedIn
+- الإدارات الحكومية أو المؤسسات الكبيرة
 
 ---
 
-## Phase 2: Buying Committee Role Classification
+### 4.2 الإيميل
 
-### 2.1 The 6 Buying Committee Roles
+**متى تستخدمه:**
+- الشركات المتوسطة والكبيرة (50+ موظف)
+- المدراء الرسميون والمقيّمون التقنيون
+- إرسال مستندات تقنية، عروض أسعار، دراسات جدوى
+- التواصل متعدد المراحل مع لجنة الشراء
 
-For each identified contact, classify them into one or more buying roles:
+**قواعد الإيميل:**
+- سطر العنوان: لا يتجاوز 6–8 كلمات — محدد وفيه فائدة
+- الجسم: لا يتجاوز 150 كلمة في الإيميل الأول
+- CTA واحد فقط في كل إيميل — لا تطلب أكثر من شيء واحد
+- إيميلات المتابعة: غيّر الزاوية، لا تكرر نفس الرسالة
+- كل إيميل تسلسل مستقل لكل جهة اتصال — لا CC مشترك
 
-#### Economic Buyer
-**Definition:** Controls the budget and gives final sign-off on the purchase.
-**Typical titles:** CEO, CFO, CRO, VP of [relevant department], General Manager
-**How to identify:**
-- Has budget authority for the relevant department
-- Title includes "Chief", "VP", or "General Manager"
-- In startups: almost always the CEO or CTO
-- In mid-market: VP or Director of the department that would use the product
-- In enterprise: May be a committee with final sign-off from a VP+
+**قوالب الإيميل — الطاقة الشمسية:**
 
-**Why they matter for sales:**
-- Without economic buyer approval, the deal stalls
-- They care about ROI, risk, and strategic alignment
-- They may never use the product themselves
+*إيميل أول — صانع القرار النهائي (تركيز ROI):*
+```
+الموضوع: توفير [X]% من فاتورة كهرباء [اسم الشركة]
 
-#### Champion
-**Definition:** Internal advocate who wants your solution and actively pushes for it internally.
-**Typical titles:** Manager, Senior Manager, Team Lead, Director (mid-level with the pain)
-**How to identify:**
-- Works in the department that would use your product daily
-- Experiences the pain your product solves first-hand
-- Has enough influence to recommend solutions to leadership
-- May have used your product (or a competitor) at a previous company
-- Posts about the problem space on LinkedIn or industry forums
+أستاذ [الاسم]،
 
-**Why they matter for sales:**
-- Champions sell for you internally when you are not in the room
-- Without a champion, deals are 3x less likely to close
-- They provide insider intelligence on the buying process
+[تخصيص: رأيت افتتاح فرعكم الجديد في — مبروك.]
 
-#### Technical Evaluator
-**Definition:** Assesses technical fit, integrations, security, and implementation complexity.
-**Typical titles:** CTO, VP Engineering, IT Director, Solutions Architect, Security Officer
-**How to identify:**
-- Technical role with evaluation authority
-- Responsible for the tech stack or infrastructure decisions
-- May have veto power on technical grounds (security, compliance, integration)
-- Often runs proof-of-concept or technical demo sessions
+المنشآت المشابهة لـ [اسم الشركة] في أربيل تدفع بين [X–Y] مليون دينار سنوياً على الكهرباء. نظام الطاقة الشمسية الذي نقدمه يسترد تكلفته خلال [X] سنوات، ثم توفير صافٍ لـ 20+ سنة.
 
-**Why they matter for sales:**
-- Can kill a deal on technical grounds
-- Need to be satisfied early in the process
-- Care about APIs, integrations, security, scalability, uptime
+هل 15 دقيقة هذا الأسبوع مناسبة لنشاركك حسابات دقيقة لمنشأتكم؟
 
-#### End User
-**Definition:** Will use the product daily. Their adoption determines long-term success.
-**Typical titles:** Individual contributors, analysts, coordinators, specialists
-**How to identify:**
-- Role aligns with the daily use case of your product
-- May not have buying authority but has influence on adoption
-- Their satisfaction determines retention and expansion
+مع التقدير،
+[اسمك] | [شركتك] | [رقمك]
+```
 
-**Why they matter for sales:**
-- Their feedback influences the champion and economic buyer
-- Poor end user experience = churn risk even after closing
-- Can provide bottom-up demand (PLG motion)
+*إيميل أول — المقيّم التقني (تركيز الجدوى):*
+```
+الموضوع: المواصفات التقنية لنظام [X] kW لمنشأة [اسم الشركة]
 
-#### Blocker
-**Definition:** May resist the purchase due to competing priorities, incumbent vendor loyalty, or change aversion.
-**Typical titles:** Any level — often the person who chose the current solution or who benefits from the status quo
-**How to identify:**
-- Championed the current solution or vendor relationship
-- Has a vested interest in maintaining the status quo
-- May feel threatened by a new tool (replaces their process or expertise)
-- Risk-averse leadership with "if it's not broken" mindset
+أستاذ [الاسم]،
 
-**Why they matter for sales:**
-- Unidentified blockers cause deals to die silently
-- Must be neutralized or converted early
-- Understanding their objections helps you address them proactively
+أنا [اسمك] من [شركتك]، متخصصون في تصميم وتركيب أنظمة الطاقة الشمسية للمنشآت التجارية في كردستان.
 
-#### Coach
-**Definition:** Internal contact who shares information about the buying process, competitors, and internal dynamics. May or may not be a decision maker.
-**Typical titles:** Any level — often someone you have an existing relationship with
-**How to identify:**
-- Someone at the company you already know (former colleague, mutual connection)
-- Someone who responded positively to your outreach
-- Someone who attends your webinars, downloads your content, or engages with your brand
-- Junior or mid-level person willing to share insights
+أرفقت ملخصاً تقنياً يتضمن:
+- مقارنة بين أنواع الألواح المناسبة لحمل [اسم الشركة]
+- متطلبات الشبكة والاستثمارات المطلوبة
+- سجل ضمانات الأداء من مشاريع مشابهة في المنطقة
 
-**Why they matter for sales:**
-- Provide invaluable insider information
-- Help you navigate the org and avoid landmines
-- Often become champions if nurtured correctly
+هل تودّ أطرح عليك 3 أسئلة تقنية سريعة قبل أرسلك التقييم الكامل؟
 
-### 2.2 Role Assignment Matrix
+مع التقدير،
+[اسمك]
+```
 
-For each identified contact, assign roles using this matrix:
+*إيميل متابعة — بعد 5 أيام بدون رد:*
+```
+الموضوع: متابعة — [موضوع الإيميل السابق]
 
-| Contact Name | Title | Primary Role | Secondary Role | Confidence |
-|-------------|-------|-------------|----------------|------------|
-| [name] | [title] | [Economic Buyer/Champion/etc.] | [optional second role] | [High/Medium/Low] |
+أستاذ [الاسم]،
 
-**Assignment rules:**
-- One person can fill multiple roles (especially in smaller companies)
-- In companies under 20 people, the CEO often fills Economic Buyer + Champion + Technical Evaluator
-- In companies under 50 people, expect 2-3 people in the buying committee
-- In companies 50-200, expect 3-5 people in the buying committee
-- In companies 200+, expect 5-8+ people in the buying committee
+أعرف أن بريدك الوارد مزدحم — هذه متابعة سريعة.
+
+[أضف زاوية جديدة: خبر صناعي، دراسة حالة عميل مشابه، أو حافز موسمي]
+
+لو الموضوع لا يهمك حالياً — لا مشكلة. فقط أخبرني وسأحترم وقتك.
+
+[اسمك]
+```
+
+*إيميل ثالث — آخر محاولة:*
+```
+الموضوع: آخر رسالة بخصوص [الموضوع]
+
+أستاذ [الاسم]،
+
+هذه رسالتي الأخيرة — لا أريد أن أثقل بريدك.
+
+قبل أغلق الملف: هل المشكلة في توقيت الميزانية، أم أنك تعمل مع مورد آخر، أم أن الموضوع غير أولوية حالياً؟
+
+جواب صريح يساعدني أخدم شركتكم بشكل أفضل مستقبلاً.
+
+شكراً على وقتك،
+[اسمك]
+```
+
+**تسلسل الإيميلات الكامل:**
+
+| اليوم | الرسالة | الهدف |
+|-------|---------|-------|
+| 0 | إيميل أول — تخصيص + قيمة | إثارة الاهتمام |
+| 5 | متابعة — زاوية جديدة | إعادة الانتباه |
+| 10 | متابعة — دراسة حالة | بناء المصداقية |
+| 14 | إيميل أخير — طلب صريح | إغلاق أو تفسير الصمت |
 
 ---
 
-## Phase 3: Personalization Anchor Research
+### 4.3 لنكد إن (LinkedIn)
 
-### 3.1 Personalization Anchor Categories
+**متى تستخدمه:**
+- المدراء الرسميون والمسؤولون التنفيذيون
+- الشركات التي تنشط على LinkedIn
+- بناء الوعي المسبق قبل الإيميل البارد
+- المتابعة بعد فشل الإيميل
 
-For each priority contact (top 3-5), research these personalization dimensions:
+**قواعد لنكد إن:**
+- طلب الاتصال: لا تترك الرسالة فارغة — أضف ملاحظة شخصية دائماً
+- رسالة الاتصال: **لا تبيع في طلب الاتصال** — قدّم نفسك فقط
+- InMail: أقصر من الإيميل، لا يتجاوز 100 كلمة
+- تفاعل مع منشوراتهم قبل التواصل المباشر — يبني الألفة
 
-#### Recent LinkedIn Activity
-**What to look for:**
-- Posts they have written (topics, opinions, insights shared)
-- Articles they have published
-- Content they have liked or commented on
-- Groups they are active in
-- Recent shares or reshares
+**تسلسل لنكد إن:**
 
-**How to use in outreach:**
-- "I saw your post about [topic] — really resonated with me because..."
-- "Your article on [topic] caught my attention..."
-- "I noticed you're active in [group] — I'm curious about your take on..."
+*المرحلة 1 — قبل التواصل (اختياري، 3–5 أيام):*
+- أعجب بمنشور حديث لهم
+- اترك تعليقاً مضيفاً قيمة (لا إعلان)
+- هذا يجعل اسمك مألوفاً
 
-#### Career History
-**What to look for:**
-- Previous companies and roles
-- Career trajectory (what pattern — climbing ladder, industry switches, startup to enterprise)
-- Tenure at current company (new = likely making changes, veteran = deep relationships)
-- Notable companies on resume (shared experience opportunity)
+*المرحلة 2 — طلب الاتصال:*
+```
+أستاذ [الاسم]، أنا [اسمك] متخصص في طاقة شمسية للمنشآت التجارية في أربيل. [تعليق على منشور أو مجال عمل مشترك]. أودّ أضيفك لشبكتي.
+```
 
-**How to use in outreach:**
-- "I see you were at [previous company] — they were doing great work in [area]"
-- "Congrats on the move to [current company] — sounds like an exciting role"
-- "With your background in [area], I thought this would be relevant..."
+*المرحلة 3 — رسالة ما بعد القبول (لا تبيع فوراً):*
+```
+شكراً على قبول طلبي أستاذ [الاسم].
+رأيت أن [اسم شركته] في [القطاع] — لدينا عملاء في نفس المجال استفادوا كثيراً من تخفيض تكاليف الطاقة. لو يهمك في أي وقت نتحدث، سأكون سعيداً.
+```
 
-#### Published Content
-**What to look for:**
-- Blog posts, articles, whitepapers they have authored
-- Conference talks, webinar presentations, podcast appearances
-- Media quotes or interviews
-- Books or ebooks authored
-- Newsletter or social media content they create
+*المرحلة 4 — رسالة القيمة (بعد 3–5 أيام):*
+```
+أستاذ [الاسم]، أشارككم دراسة حالة لمنشأة في أربيل مشابهة لـ [اسم شركته] وفّرت [X] مليون دينار سنوياً. [رابط أو عرض إرساله]. هل هذا مجال اهتمامكم؟
+```
 
-**How to use in outreach:**
-- "Your talk at [conference] about [topic] was spot on"
-- "I read your piece on [publication] about [topic] — particularly the point about..."
-- "Saw you on [podcast] discussing [topic] — agreed with your take on..."
+**قوالب لنكد إن — حسب الدور:**
 
-#### Shared Connections
-**What to look for:**
-- Mutual LinkedIn connections
-- Shared alumni networks (university, previous companies)
-- Industry communities or associations
-- Shared event attendance
-- Mutual investors or advisors (for founders)
-
-**How to use in outreach:**
-- "[Mutual connection name] suggested I reach out — they mentioned you're working on..."
-- "We're both [university] alums — noticed your work at [company]..."
-- "Saw we're both members of [community] — your perspective on [topic]..."
-
-#### Interests and Hobbies
-**What to look for:**
-- Volunteer work or board memberships (often on LinkedIn)
-- Sports teams, clubs, or activities mentioned in bios
-- Philanthropic causes they support
-- Side projects or personal websites
-- Creative pursuits mentioned in interviews
-
-**How to use in outreach:**
-- Use as rapport builders, not as opening lines
-- Best for follow-up emails or LinkedIn messages after initial contact
-- Shows genuine interest beyond the business transaction
-
-#### Recent Trigger Events
-**What to look for:**
-- New role or promotion (last 90 days)
-- Company milestone (funding, product launch, expansion)
-- Award or recognition
-- Published content or media appearance
-- Speaking at an upcoming conference
-
-**How to use in outreach:**
-- "Congrats on [promotion/new role] — exciting time to be at [company]"
-- "Saw the news about [funding/launch] — must be a busy time"
-- "Your team's work on [achievement] is impressive"
-
-### 3.2 Personalization Anchor Quality Rating
-
-Rate each anchor on a 3-point scale:
-
-| Rating | Definition | Example |
-|--------|-----------|---------|
-| **Strong** | Specific, recent, and directly relevant to your outreach. Can carry an entire email opener. | Contact posted about the exact problem you solve 2 weeks ago. |
-| **Moderate** | Somewhat specific. Requires a bridge to connect to your outreach. | Contact recently changed jobs (trigger event, but not directly related to your product). |
-| **Weak** | Generic or old. Better than nothing but does not create a compelling hook. | Contact went to a well-known university (common ground, but shallow). |
-
-**Minimum personalization standard:** Every outreach email must contain at least one Strong or two Moderate anchors. If you can only find Weak anchors, note this as a limitation and recommend additional research.
+| الدور | الزاوية | قالب المفتاح |
+|-------|---------|------------|
+| صانع القرار النهائي | ROI وتوفير التكاليف | "منشآت مشابهة لكم وفّرت..." |
+| المقيّم التقني | مواصفات وضمانات | "لدي مقارنة تقنية للأنظمة المناسبة لحجم منشأتكم..." |
+| المؤيد الداخلي | حل مشكلة يومية | "أعرف أن إدارة الكهرباء تأخذ وقتاً ومجهوداً..." |
 
 ---
 
-## Phase 4: Contact Access Scoring
+## المرحلة 5: استراتيجية Multi-Threading (التعامل مع أكثر من شخص)
 
-### 4.1 Contact Access Score (0-100)
+### 5.1 لماذا Multi-Threading ضروري في أربيل
 
-Calculate across 4 sub-dimensions, each scored 0-25:
+في السوق الكردي، المالك يسأل مديره، مديره يسأل مهندسه. الصفقة تموت حين تعتمد على شخص واحد فقط. الصفقات التي تشمل 3+ جهات اتصال تُغلق بمعدل 2–3 أضعاف.
 
-#### Decision Makers Identified (0-25)
+### 5.2 توزيع القنوات على الأدوار
 
-| Criteria | Points |
-|----------|--------|
-| Economic buyer identified by name | +8 |
-| Champion identified by name | +6 |
-| Technical evaluator identified by name | +4 |
-| 3+ buying committee members found | +4 |
-| Full buying committee mapped (all relevant roles) | +3 |
-| Only CEO/founder identified (SMB single-decision) | +10 (replaces above) |
-| No decision makers found | 0 |
+| الدور | القناة الأولى | القناة الثانية | ملاحظة |
+|-------|-------------|-------------|--------|
+| المالك / صانع القرار | واتساب أو زيارة مباشرة | إيميل للعروض الرسمية | لا تبدأ بـ LinkedIn معه إلا إذا نشط |
+| مدير العمليات / Champion | LinkedIn + إيميل | واتساب بعد تأسيس العلاقة | هو مفتاح الدخول للمالك |
+| المقيّم التقني | إيميل (مواصفات تقنية) | LinkedIn | يفضّل المحتوى الرسمي |
+| مدير الكهرباء / End User | زيارة ميدانية أو واتساب | — | أكثر استجابة للتواصل المباشر |
 
-#### Contact Info Accessibility (0-25)
+### 5.3 التسلسل الزمني (14 يوم)
 
-| Criteria | Points |
-|----------|--------|
-| Email pattern identified | +8 |
-| Direct email found for key contact | +10 |
-| LinkedIn profiles found for key contacts | +5 |
-| Phone number found | +2 |
-| No contact info or social profiles found | 0 |
+| اليوم | جهة الاتصال | القناة | الإجراء | الهدف |
+|-------|-----------|-------|---------|-------|
+| 0 | المؤيد الداخلي (Champion) | LinkedIn | طلب اتصال + ملاحظة شخصية | البدء بأسهل طريق |
+| 1 | المؤيد الداخلي | إيميل | إيميل أول — تخصيص وقيمة | فتح حوار |
+| 2 | صانع القرار | LinkedIn | تفاعل مع منشور (إعجاب/تعليق) | بناء ألفة |
+| 3 | صانع القرار | واتساب أو إيميل | رسالة استراتيجية — تركيز ROI | زرع البذرة |
+| 5 | المقيّم التقني | إيميل | محتوى تقني — مقارنة أنظمة | تجنب الاعتراضات مبكراً |
+| 7 | المؤيد الداخلي | إيميل | متابعة — محتوى مضاف | تعميق العلاقة |
+| 10 | صانع القرار | LinkedIn | تعليق على منشور جديد | ترسيخ الحضور |
+| 12 | المقيّم التقني | LinkedIn | إرسال دراسة حالة تقنية | بناء مصداقية |
+| 14 | مدير الكهرباء | واتساب أو زيارة | تعريف بالمشروع وطلب رأيه | بناء الطلب من الأسفل |
 
-#### Personalization Anchor Quality (0-25)
+### 5.4 قواعد التنسيق بين القنوات
 
-| Criteria | Points |
-|----------|--------|
-| Strong anchor found for primary target | +10 |
-| Moderate anchors found for 2+ contacts | +8 |
-| Recent trigger event for company | +5 |
-| Personal trigger event for key contact | +5 |
-| Only weak/generic anchors found | +2 |
-| No personalization anchors found | 0 |
-
-#### Warm Paths Available (0-25)
-
-| Criteria | Points |
-|----------|--------|
-| Mutual connection who can make introduction | +15 |
-| Shared community or alumni network | +8 |
-| Contact engages with your content/brand | +10 |
-| Contact has used your product/competitor at previous company | +8 |
-| No warm paths identified | 0 |
-
-**Contact Access Score interpretation:**
-
-| Score | Interpretation |
-|-------|---------------|
-| 80-100 | Excellent access. Strong personalization hooks and clear path to decision makers. |
-| 60-79 | Good access. Key contacts identified with reasonable personalization options. |
-| 40-59 | Moderate access. Some contacts found but personalization is limited. |
-| 20-39 | Limited access. Few contacts identified. Need creative approaches. |
-| 0-19 | Poor access. Cannot identify decision makers from public data. |
+- **لا تضع CC مشترك** لأكثر من جهة اتصال في نفس الإيميل إلا إذا كانوا يتحدثون معاً بالفعل
+- **كل جهة اتصال تحصل على رسالة مصممة لدورها** — نفس الرسالة للجميع تفشل
+- إذا برد خيط واحد، أشر إليه بشكل غير مباشر في خيط آخر: "فريقكم يبحث في الموضوع..."
+- تتبع كل نقطة اتصال لتجنب التكرار المزعج
 
 ---
 
-## Phase 5: Multi-Threading Strategy
+## المرحلة 6: حساب درجة الوصول (Contact Access Score)
 
-### 5.1 What is Multi-Threading?
+### 6.1 الأبعاد الأربعة (0–100)
 
-Multi-threading means engaging multiple stakeholders within the prospect organization simultaneously or in sequence. Deals with 3+ contacts engaged are 2-3x more likely to close than single-threaded deals.
+#### صانعو القرار المُحددون (0–25)
 
-### 5.2 Multi-Threading Approach by Company Size
+| المعيار | النقاط |
+|---------|--------|
+| صانع القرار النهائي محدد بالاسم | +8 |
+| Champion محدد بالاسم | +6 |
+| المقيّم التقني محدد بالاسم | +4 |
+| 3+ أعضاء من لجنة الشراء محددون | +4 |
+| خريطة كاملة لكل الأدوار | +3 |
+| مالك منفرد (شركة صغيرة) محدد | +10 (يستبدل ما فوق) |
+| لم يُحدد أحد | 0 |
 
-| Company Size | Recommended Threads | Approach |
-|-------------|-------------------|----------|
-| **1-20 employees** | 1-2 contacts | Founder/CEO + one other key person. Keep it simple. |
-| **21-100 employees** | 2-3 contacts | Economic buyer + champion + technical evaluator. Stagger outreach by 2-3 days. |
-| **101-500 employees** | 3-4 contacts | Economic buyer + champion + technical evaluator + end user. Use different channels for each. |
-| **500+ employees** | 4-6 contacts | Full buying committee coverage. Assign different messaging angles per role. Coordinate timing. |
+#### إمكانية الوصول لمعلومات الاتصال (0–25)
 
-### 5.3 Multi-Threading Sequence
+| المعيار | النقاط |
+|---------|--------|
+| نمط الإيميل محدد | +8 |
+| إيميل مباشر لجهة اتصال رئيسية | +10 |
+| ملفات LinkedIn لجهات الاتصال الرئيسية | +5 |
+| رقم واتساب أو هاتف مباشر | +7 |
+| لا معلومات اتصال أو ملفات اجتماعية | 0 |
 
-**Step 1 (Day 0-1): Engage the Champion**
-- Start with the person most likely to feel the pain
-- Use the most personalized message
-- Goal: Get a response and establish a dialogue
+#### جودة مواد التخصيص (0–25)
 
-**Step 2 (Day 2-3): Connect with the Economic Buyer**
-- LinkedIn connection request with custom note
-- Separate email thread (not CC'd with champion)
-- Goal: Get on their radar with a strategic message
+| المعيار | النقاط |
+|---------|--------|
+| تخصيص قوي للهدف الأساسي | +10 |
+| تخصيصات متوسطة لـ 2+ جهات اتصال | +8 |
+| حدث Trigger حديث للشركة | +5 |
+| حدث Trigger شخصي لجهة اتصال رئيسية | +5 |
+| تخصيصات ضعيفة فقط | +2 |
+| لا تخصيصات | 0 |
 
-**Step 3 (Day 5-7): Engage the Technical Evaluator**
-- Technical content or case study focused
-- Mention integration capabilities and security
-- Goal: Pre-empt technical objections
+#### المسارات الدافئة المتاحة (0–25)
 
-**Step 4 (Day 7-10): Warm the End Users**
-- Share a relevant resource or invite to a webinar
-- Focus on daily workflow improvements
-- Goal: Build bottom-up demand
+| المعيار | النقاط |
+|---------|--------|
+| معرفة مشتركة تقدّمك | +15 |
+| شبكة خريجين أو مجتمع مشترك | +8 |
+| جهة الاتصال تتفاعل مع محتواك | +10 |
+| جهة الاتصال استخدمت منتجاً مشابهاً سابقاً | +8 |
+| لا مسارات دافئة | 0 |
 
-### 5.4 Coordination Rules
+### 6.2 تفسير الدرجة
 
-- Never CC multiple contacts in the same email thread unless they are already in conversation
-- Each contact gets messaging tailored to their role and concerns
-- If one thread goes cold, reference it obliquely in another thread ("Your team has been exploring...")
-- Share different but complementary content with each contact
-- Track all touchpoints in CRM to avoid over-contacting
+| الدرجة | التفسير |
+|--------|---------|
+| 80–100 | وصول ممتاز — احتمالية إغلاق عالية |
+| 60–79 | وصول جيد — ابدأ التواصل فوراً |
+| 40–59 | وصول متوسط — تحتاج جهداً إضافياً في البحث |
+| 20–39 | وصول محدود — ابحث عن مسار دافئ أولاً |
+| 0–19 | وصول ضعيف — يحتاج بحثاً ميدانياً مباشراً |
 
 ---
 
-## Output Format: DECISION-MAKERS.md
+## صيغة الإخراج
 
-Write the full output to `DECISION-MAKERS.md` in the current directory:
+احفظ في `DECISION-MAKERS-[اسم العميل].md`:
 
 ```markdown
-# Decision Maker Intelligence: [Company Name]
-**URL:** [url]
-**Date:** [current date]
-**Contact Access Score: [X]/100**
-**Buying Committee Size:** [estimated number of people involved in decision]
-**Email Pattern:** [detected pattern or "Unknown"]
+# خريطة صانعي القرار: [اسم العميل]
+**التاريخ:** [التاريخ]
+**درجة الوصول:** [X]/100
+**حجم لجنة الشراء:** [عدد الأشخاص المتوقع]
+**نمط الإيميل:** [النمط المكتشف أو "غير محدد"]
 
 ---
 
-## Executive Summary
+## ملخص تنفيذي
 
-[2-3 paragraphs summarizing who the key decision makers are,
-the quality of contact access, the recommended engagement approach,
-and the multi-threading strategy. Written for a sales rep
-who needs to know who to contact and in what order.]
+[2–3 فقرات: من هم صانعو القرار الرئيسيون، جودة الوصول، المسار الموصى به، واستراتيجية Multi-Threading. مكتوب لمندوب مبيعات يحتاج يعرف من يتصل به وبأي ترتيب.]
 
 ---
 
-## Buying Committee Map
+## خريطة لجنة الشراء
 
-| Name | Title | Buying Role | Personalization Anchor | Approach Strategy | Priority |
-|------|-------|-------------|----------------------|-------------------|----------|
-| [name] | [title] | Economic Buyer | [best anchor] | [1-line strategy] | 1 |
-| [name] | [title] | Champion | [best anchor] | [1-line strategy] | 2 |
-| [name] | [title] | Technical Evaluator | [best anchor] | [1-line strategy] | 3 |
-| [name] | [title] | End User | [best anchor] | [1-line strategy] | 4 |
-| [name] | [title] | Potential Blocker | [best anchor] | [1-line strategy] | 5 |
+| الاسم | اللقب | الدور | أفضل قناة | أولوية التواصل |
+|-------|-------|-------|-----------|--------------|
+| [الاسم] | [اللقب] | صانع القرار النهائي | واتساب / إيميل | 1 |
+| [الاسم] | [اللقب] | Champion | LinkedIn + إيميل | 2 |
+| [الاسم] | [اللقب] | مقيّم تقني | إيميل | 3 |
 
 ---
 
-## Org Chart
+## الهيكل التنظيمي
 
-```
-[CEO Name] — [Title]
-├── [Direct Report] — [Title] ([Buying Role])
-│   ├── [Report] — [Title] ([Buying Role])
-│   └── [Report] — [Title]
-├── [Direct Report] — [Title] ([Buying Role])
-│   └── [Report] — [Title] ([Buying Role])
-└── [Direct Report] — [Title]
-```
+[رسم نصي للتسلسل الوظيفي بناءً على المعلومات المتاحة]
 
 ---
 
-## Top 3 Priority Contacts
+## أول 3 جهات اتصال
 
-### Priority 1: [Name] — [Title]
+### الأولوية 1: [الاسم] — [اللقب]
 
-| Field | Detail |
-|-------|--------|
-| **Name** | [full name] |
-| **Title** | [current title] |
-| **Buying Role** | [role] |
-| **Tenure** | [how long at company] |
-| **Previous Company** | [most recent previous] |
-| **LinkedIn** | [profile URL or search query] |
-| **Email (estimated)** | [based on pattern] |
+| الحقل | التفاصيل |
+|-------|---------|
+| **الاسم** | [الاسم الكامل] |
+| **اللقب** | [اللقب الحالي] |
+| **الدور في القرار** | [الدور] |
+| **مدة في المنصب** | [إن توفر] |
+| **LinkedIn** | [رابط أو استعلام بحث] |
+| **واتساب/هاتف** | [إن توفر] |
+| **الإيميل (مُقدَّر)** | [بناءً على النمط] |
 
-**Personalization Anchors:**
-1. [Strong/Moderate anchor with detail]
-2. [Strong/Moderate anchor with detail]
-3. [Additional anchor]
+**مواد التخصيص:**
+1. [قوي/متوسط — مع تفاصيل]
+2. [قوي/متوسط — مع تفاصيل]
 
-**Career Background:**
-[2-3 sentence summary of career trajectory and expertise]
+**رسالة واتساب المقترحة:**
+> [الجملة الافتتاحية المخصصة — لا تتجاوز 3 جمل]
 
-**Recommended Approach:**
-[2-3 sentence strategy for engaging this person.
-Include channel, messaging angle, and expected response.]
+**رسالة إيميل مقترحة (سطر العنوان + جملتان):**
+> الموضوع: [...]
+> [...]
 
-**Suggested Opening Message:**
-[1-2 sentence personalized opener specific to this person]
-
----
-
-### Priority 2: [Name] — [Title]
-[Same format as Priority 1]
+**رسالة لنكد إن (طلب اتصال):**
+> [...]
 
 ---
 
-### Priority 3: [Name] — [Title]
-[Same format as Priority 1]
+## استراتيجية Multi-Threading
+
+[جدول التسلسل الزمني 14 يوم مخصص لهذا العميل]
 
 ---
 
-## Multi-Threading Strategy
+## درجة الوصول: [X]/100
 
-### Engagement Sequence
-
-| Day | Contact | Channel | Action | Goal |
-|-----|---------|---------|--------|------|
-| 0 | [Champion name] | LinkedIn | Send connection request with custom note | Get connected |
-| 1 | [Champion name] | Email | Send personalized email #1 | Start conversation |
-| 2 | [Economic Buyer] | LinkedIn | Send connection request with custom note | Get on radar |
-| 3 | [Economic Buyer] | Email | Send strategic email focused on ROI | Plant the seed |
-| 5 | [Technical Eval] | Email | Send technical content / case study | Pre-empt objections |
-| 7 | [Champion name] | Email | Follow up with value-add content | Deepen engagement |
-| 10 | [Economic Buyer] | LinkedIn | Engage with their content | Build familiarity |
-| 14 | [End User] | Email/LinkedIn | Share relevant resource | Build bottom-up demand |
-
-### Messaging by Role
-
-| Role | Primary Message | Content to Share | CTA |
-|------|----------------|-----------------|-----|
-| Economic Buyer | ROI and strategic impact | ROI calculator, executive summary | 15-min strategic call |
-| Champion | Solve their daily pain | Product demo video, how-to guide | Quick demo or trial |
-| Technical Evaluator | Integration and security | API docs, security whitepaper, case study | Technical deep dive |
-| End User | Make their job easier | Product tour, quick start guide | Self-serve trial |
+| البُعد | الدرجة | التفاصيل |
+|--------|--------|---------|
+| صانعو القرار المُحددون | [X]/25 | [ملخص] |
+| إمكانية الوصول | [X]/25 | [ملخص] |
+| جودة التخصيص | [X]/25 | [ملخص] |
+| المسارات الدافئة | [X]/25 | [ملخص] |
+| **المجموع** | **[X]/100** | |
 
 ---
 
-## Contact Access Score: [X]/100
+## ترتيب التواصل الموصى به
 
-| Sub-Dimension | Score | Detail |
-|--------------|-------|--------|
-| Decision Makers Identified | [X]/25 | [summary] |
-| Contact Info Accessibility | [X]/25 | [summary] |
-| Personalization Anchor Quality | [X]/25 | [summary] |
-| Warm Paths Available | [X]/25 | [summary] |
-| **TOTAL** | **[X]/100** | |
+1. **أولاً:** [الاسم] ([الدور]) — عبر [القناة] — [السبب]
+2. **ثانياً:** [الاسم] ([الدور]) — عبر [القناة] — [السبب]
+3. **ثالثاً:** [الاسم] ([الدور]) — عبر [القناة] — [السبب]
 
 ---
 
-## Recommended Outreach Order
+## تحذيرات وتعقيدات
 
-1. **First contact:** [Name] ([Role]) — [Why first]
-2. **Second contact:** [Name] ([Role]) — [Why second]
-3. **Third contact:** [Name] ([Role]) — [Why third]
-4. **Fourth contact:** [Name] ([Role]) — [If applicable]
-
----
-
-*Generated by AI Sales Team — `/sales contacts`*
+[أي عوائق محتملة في الوصول، حواجز متوقعة، حساسيات ثقافية]
 ```
 
 ---
 
-## Terminal Output
-
-Display a condensed summary in the terminal:
+## الإخراج الملخص في الطرفية
 
 ```
-=== DECISION MAKER INTELLIGENCE COMPLETE ===
+=== استخبارات صانعي القرار — اكتمل ===
 
-Company: [name]
-Buying Committee Size: [X] contacts identified
+الشركة: [الاسم]
+حجم لجنة الشراء: [X] جهات اتصال محددة
 
-Contact Access Score: [X]/100
-  Decision Makers:     [XX]/25 ████████░░
-  Contact Info:        [XX]/25 ██████░░░░
-  Personalization:     [XX]/25 ███████░░░
-  Warm Paths:          [XX]/25 █████░░░░░
+درجة الوصول: [X]/100
+  صانعو القرار:    [XX]/25 ████████░░
+  معلومات الاتصال: [XX]/25 ██████░░░░
+  التخصيص:        [XX]/25 ███████░░░
+  المسارات الدافئة:[XX]/25 █████░░░░░
 
-Buying Committee:
-  Economic Buyer:      [Name], [Title]
-  Champion:            [Name], [Title]
-  Technical Eval:      [Name], [Title]
-  End User:            [Name], [Title]
+لجنة الشراء:
+  صانع القرار:  [الاسم]، [اللقب]
+  Champion:     [الاسم]، [اللقب]
+  مقيّم تقني:  [الاسم]، [اللقب]
 
-Email Pattern: [pattern]
+نمط الإيميل: [النمط]
+أفضل قناة بداية: [واتساب / إيميل / LinkedIn]
 
-Recommended First Contact: [Name] ([Role])
-Recommended Channel: [Email/LinkedIn/Both]
-
-Full report saved to: DECISION-MAKERS.md
+أول جهة اتصال موصى بها: [الاسم] ([الدور])
+التقرير الكامل محفوظ في: DECISION-MAKERS-[اسم العميل].md
 ```
 
 ---
 
-## Error Handling
+## معالجة الأخطاء
 
-- If the team page does not exist or is empty, rely entirely on LinkedIn research and web search
-- If no contacts are found, note this as a critical gap and recommend manual LinkedIn research
-- If the company is very small (1-5 people), adapt the buying committee framework — the founder likely fills most roles
-- If the company is very large (5000+), focus on the specific division or department most relevant to your solution
-- Always produce a report with whatever contacts are found, even if incomplete
+- إذا لم يُعثر على صفحة فريق أو موقع: اعتمد على LinkedIn والبحث عبر Google وFacebook
+- إذا لم تُحدد أي جهات اتصال: سجّل هذا كفجوة حرجة وأوصِ بزيارة ميدانية مباشرة
+- إذا كانت الشركة صغيرة جداً (1–5 أشخاص): المالك يملأ معظم الأدوار — ركز عليه وحده
+- إذا كانت الشركة كبيرة جداً (500+): ركز على القسم أو المنشأة المعنية تحديداً
+- أصدر دائماً تقريراً بأي جهات اتصال وجدتها حتى لو كانت غير مكتملة
 
-## Cross-Skill Integration
+---
 
-- If `COMPANY-RESEARCH.md` exists, use leadership data to pre-populate contacts
-- If `LEAD-QUALIFICATION.md` exists, use authority and champion findings
-- If `OUTREACH-SEQUENCE.md` exists, check for alignment with contact strategy
-- Suggest follow-up: `/sales outreach` for full email sequence, `/sales prep` for meeting preparation
+## التكامل مع السكلات الأخرى
+
+- إذا وُجد `COMPANY-RESEARCH.md`: استخدم بيانات القيادة لملء جهات الاتصال مسبقاً
+- إذا وُجد `LEAD-QUALIFICATION.md`: استخدم نتائج السلطة والـ Champion
+- الخطوة التالية المقترحة: `/sales outreach` لتسلسل رسائل كامل، أو `/sales prep` للتحضير للاجتماع

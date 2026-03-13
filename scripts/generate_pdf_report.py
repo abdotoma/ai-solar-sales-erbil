@@ -707,61 +707,66 @@ def generate_report(data, output_path):
 
 def main():
     if len(sys.argv) < 2:
-        # Demo mode — generate sample report with realistic fake data
+        # Demo mode — بيانات تجريبية واقعية من سوق أربيل، كردستان العراق
+        from datetime import date
         sample_data = {
-            "date": "March 6, 2026",
-            "overall_pipeline_score": 72,
+            "date": date.today().strftime("%Y-%m-%d"),
+            "overall_pipeline_score": 74,
             "executive_summary": (
-                "Our pipeline shows strong momentum with 12 active prospects across multiple stages. "
-                "Three A-grade prospects are ready for immediate engagement, while five B-grade "
-                "prospects show strong potential with targeted nurturing. Key areas for improvement "
-                "include deepening contact access and strengthening competitive positioning intelligence."
+                "الـ Pipeline الحالي يحتوي 12 عميلاً محتملاً في قطاعات الفنادق والمستشفيات والمصانع بأربيل. "
+                "ثلاثة عملاء بدرجة A+ جاهزون للإغلاق هذا الشهر بعائد EPC إجمالي $890,000. "
+                "خمسة عملاء B يحتاجون تسلسل متابعة مركّز، وتحديد صانع القرار هو الثغرة الرئيسية. "
+                "أولوية الأسبوع: مسح ميداني لفندق كارفان + إرسال عرض PPA لمستشفى شيرين."
             ),
             "prospects": [
-                {"name": "TechFlow Inc", "url": "https://techflow.io", "score": 92, "grade": "A", "stage": "Discovery Call", "next_action": "Schedule demo with VP Engineering"},
-                {"name": "DataBridge Corp", "url": "https://databridge.com", "score": 85, "grade": "A", "stage": "Qualified", "next_action": "Send proposal with 3-tier pricing"},
-                {"name": "CloudScale AI", "url": "https://cloudscale.ai", "score": 78, "grade": "A", "stage": "Engaged", "next_action": "Connect with CTO via warm intro"},
-                {"name": "FinanceHub Pro", "url": "https://financehub.pro", "score": 71, "grade": "B", "stage": "Researching", "next_action": "Send cold outreach sequence"},
-                {"name": "RetailEdge", "url": "https://retailedge.com", "score": 68, "grade": "B", "stage": "Nurturing", "next_action": "Share case study from similar company"},
-                {"name": "SecureNet Labs", "url": "https://securenet.io", "score": 65, "grade": "B", "stage": "Qualified", "next_action": "Prepare meeting brief for next call"},
-                {"name": "EduPlatform", "url": "https://eduplatform.co", "score": 62, "grade": "B", "stage": "Engaged", "next_action": "Follow up on pricing discussion"},
-                {"name": "GreenEnergy AI", "url": "https://greenenergy.ai", "score": 58, "grade": "B", "stage": "Researching", "next_action": "Identify decision makers"},
-                {"name": "MediaStack", "url": "https://mediastack.io", "score": 45, "grade": "C", "stage": "Initial Research", "next_action": "Complete prospect analysis"},
-                {"name": "LogiTrack", "url": "https://logitrack.com", "score": 42, "grade": "C", "stage": "Cold", "next_action": "Research company and find contacts"},
-                {"name": "HealthFirst", "url": "https://healthfirst.com", "score": 38, "grade": "C", "stage": "Cold", "next_action": "Validate ICP fit before outreach"},
-                {"name": "BuildCo Tools", "url": "https://buildco.tools", "score": 22, "grade": "D", "stage": "Unqualified", "next_action": "Add to long-term nurture list"},
+                # درجة A+ — جاهزون للإغلاق
+                {"name": "فندق كارفان أربيل", "url": "hotel-karvan.com", "score": 94, "grade": "A", "stage": "مسح ميداني", "next_action": "جدوِّل مسح ميداني + حضّر ROI للمالك"},
+                {"name": "مستشفى شيرين أربيل", "url": "shereen-hospital.com", "score": 88, "grade": "A", "stage": "عرض سعر", "next_action": "أرسل عرض PPA — CFO جاهز للتوقيع"},
+                {"name": "مصنع كردستان للإسمنت", "url": "kurdistan-cement.com", "score": 82, "grade": "A", "stage": "اجتماع أول", "next_action": "اجتماع مع المدير العام هذا الأسبوع"},
+                # درجة B — يحتاجون متابعة
+                {"name": "مجمع باخاون التجاري", "url": "bakhawan-mall.com", "score": 73, "grade": "B", "stage": "تواصل أولي", "next_action": "ابحث عن رقم المالك — الوصول محدود"},
+                {"name": "فندق أربيل بالاس", "url": "erbil-palace.com", "score": 69, "grade": "B", "stage": "بحث", "next_action": "أرسل تسلسل التواصل — 14 ساعة انقطاع يومياً"},
+                {"name": "مجمع روزبيان الطبي", "url": "rozbian-medical.com", "score": 66, "grade": "B", "stage": "متابعة", "next_action": "تابع مع مدير العمليات عرض PPA"},
+                {"name": "شركة بنكر للمقاولات", "url": "bunker-contracting.com", "score": 63, "grade": "B", "stage": "بحث", "next_action": "حدّد صانع القرار — مشاريع بناء جديدة"},
+                {"name": "فندق دريم سيتي أربيل", "url": "dreamcity-hotel.com", "score": 60, "grade": "B", "stage": "تواصل أولي", "next_action": "أرسل دراسة حالة فندق مشابه"},
+                # درجة C — فاترون
+                {"name": "مطعم بيبلوس أربيل", "url": "byblos-erbil.com", "score": 44, "grade": "C", "stage": "بارد", "next_action": "أرسل رسالة واحدة — انتظر الصيف"},
+                {"name": "معرض سيارات بروكار", "url": "broukar-cars.com", "score": 40, "grade": "C", "stage": "بارد", "next_action": "أكمل بحث الشركة أولاً"},
+                {"name": "مصنع نسيج كردستان", "url": "kurdistan-textile.com", "score": 36, "grade": "C", "stage": "بحث أولي", "next_action": "تحقق من مساحة السطح قبل المتابعة"},
+                # درجة D — غير مناسب الآن
+                {"name": "كافيه لاتيه أربيل", "url": "latte-erbil.com", "score": 18, "grade": "D", "stage": "غير مؤهل", "next_action": "أضف لقائمة التغذية بعيدة المدى"},
             ],
             "categories": {
-                "Company Fit": {"score": 75},
-                "Contact Access": {"score": 68},
-                "Need Alignment": {"score": 82},
-                "Budget Signals": {"score": 70},
-                "Timeline Signals": {"score": 58},
-                "Competitive Position": {"score": 63},
+                "ملاءمة العميل (ICP)":    {"score": 78},
+                "الوصول لصانع القرار":     {"score": 64},
+                "حدّة الحاجة للطاقة":     {"score": 85},
+                "الميزانية والتدفق النقدي": {"score": 72},
+                "التوقيت والاستعجال":      {"score": 61},
+                "الوضع التنافسي":          {"score": 68},
             },
             "action_items": {
                 "quick_wins": [
-                    "Send personalized outreach to TechFlow VP Engineering (A-grade, ready for demo)",
-                    "Prepare and send 3-tier proposal to DataBridge Corp",
-                    "Request warm intro to CloudScale CTO via mutual connection",
+                    "جدوِّل مسح ميداني لفندق كارفان هذا الأسبوع — المالك موافق",
+                    "أرسل عرض PPA لمستشفى شيرين — CFO جاهز للمراجعة",
+                    "احجز اجتماع مع مدير عام مصنع كردستان للإسمنت",
                 ],
                 "this_week": [
-                    "Launch cold outreach sequence for FinanceHub Pro",
-                    "Create tailored case study for RetailEdge (retail vertical)",
-                    "Complete meeting prep brief for SecureNet Labs call",
-                    "Map decision-making committee at EduPlatform",
+                    "ابحث عن رقم مالك مجمع باخاون عبر معرفة مشتركة",
+                    "أرسل تسلسل تواصل لفندق أربيل بالاس (14 ساعة انقطاع = ألم حقيقي)",
+                    "تابع مع مجمع روزبيان الطبي عرض PPA المرسل الأسبوع الماضي",
+                    "حدّد صانع القرار في شركة بنكر للمقاولات",
                 ],
                 "this_month": [
-                    "Run full prospect analysis on MediaStack and LogiTrack",
-                    "Build competitive battle cards for top 3 competitors",
-                    "Develop vertical-specific value props for Healthcare and Education",
-                    "Review and refresh ICP based on pipeline learnings",
-                    "Establish referral network for warm introductions",
+                    "أكمل تحليل العملاء الفاترين (مطعم بيبلوس، معرض بروكار)",
+                    "ابنِ خريطة المنافسين في قطاع الفنادق بأربيل",
+                    "طوّر دراسة حالة مفصّلة لقطاع المستشفيات",
+                    "راجع وحدّث ICP بناءً على نتائج الـ pipeline الحالي",
+                    "بنِ شبكة إحالات — كل عميل A يمكنه تعريفنا بـ 2-3 عملاء",
                 ],
             },
             "pipeline_health": {
                 "total_prospects": 12,
-                "avg_score": 65,
+                "avg_score": 66,
                 "a_grade": 3,
                 "b_grade": 5,
                 "c_grade": 3,
@@ -770,7 +775,7 @@ def main():
         }
         output = "SALES-REPORT-sample.pdf"
         generate_report(sample_data, output)
-        print(f"Sample report generated: {output}")
+        print(f"تم إنشاء التقرير التجريبي: {output}")
         return
 
     json_path = sys.argv[1]
