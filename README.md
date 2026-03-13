@@ -118,8 +118,8 @@ ai-sales-team-solar-erbil/
 ## التثبيت
 
 ```bash
-git clone https://github.com/zubair-trabzada/ai-sales-team-claude.git
-cd ai-sales-team-claude
+git clone https://github.com/abdotoma/ai-solar-sales-erbil.git
+cd ai-solar-sales-erbil
 ./install.sh
 pip install -r requirements.txt --break-system-packages
 ```
